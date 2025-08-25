@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Kashmir Tours</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kashmirGreen: '#2f855a',
+                        kashmirLight: '#f0fdf4',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body class="bg-white text-gray-800 font-poppins">
+    <!-- ✅ Navbar -->
+    <header class="sticky top-0 z-50 bg-white shadow-md border-b">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a asp-controller="Home" asp-action="Index" class="text-2xl font-bold text-kashmirGreen tracking-wide">
+                    Kashmir<span class="text-gray-800">Tours</span>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-gray-700">
+                    <a asp-controller="Home" asp-action="Index" class="hover:text-kashmirGreen">Home</a>
+                    <a asp-controller="Home" asp-action="About" class="hover:text-kashmirGreen">About</a>
+                    <a asp-controller="Home" asp-action="Privacy" class="hover:text-kashmirGreen">Privacy</a>
+                    <a asp-controller="Home" asp-action="Contact" class="hover:text-kashmirGreen">Contact</a>
+
+                    <!-- Dropdown -->
+                    <div class="relative" id="shopDropdownWrapper">
+                        <div id="shopDropdownToggle" class="cursor-pointer hover:text-kashmirGreen">Shop</div>
+                        <div id="shopDropdown" class="absolute left-0 mt-2 hidden bg-white border rounded-lg shadow-lg w-60 z-50">
+                            <ul class="text-sm py-2">
+                                <li><a onclick="closeShopDropdown()" class="block px-4 py-2 hover:bg-kashmirLight" asp-controller="Product" asp-action="Index" asp-route-Category="General">General</a></li>
+                                <li><a onclick="closeShopDropdown()" class="block px-4 py-2 hover:bg-kashmirLight" asp-controller="Product" asp-action="Index" asp-route-Category="Handicrafts">Handicrafts</a></li>
+                                <li><a onclick="closeShopDropdown()" class="block px-4 py-2 hover:bg-kashmirLight" asp-controller="Product" asp-action="Index" asp-route-Category="DryFruits">Dry Fruits</a></li>
+                                <li><a onclick="closeShopDropdown()" class="block px-4 py-2 hover:bg-kashmirLight" asp-controller="Product" asp-action="Index" asp-route-Category="SaffronSpices">Saffron & Spices</a></li>
+                                <li><a onclick="closeShopDropdown()" class="block px-4 py-2 hover:bg-kashmirLight" asp-controller="Product" asp-action="Index" asp-route-Category="Herbal">Herbal</a></li>
+                                <li><a onclick="closeShopDropdown()" class="block px-4 py-2 hover:bg-kashmirLight" asp-controller="Product" asp-action="Index" asp-route-Category="SouvenirsGifts">Souvenirs & Gifts</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a asp-controller="User" asp-action="Login" class="text-kashmirGreen hover:underline flex items-center">
+                        <i data-feather="log-in" class="w-4 h-4 mr-1"></i> Login
+                    </a>
+                </nav>
+
+                <button id="menuToggle" class="md:hidden text-2xl text-kashmirGreen">☰</button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white px-6 py-4 border-t text-sm text-gray-700 space-y-4">
+            <a asp-controller="Home" asp-action="Index" class="block">Home</a>
+            <a asp-controller="Home" asp-action="About" class="block">About</a>
+            <a asp-controller="Home" asp-action="Privacy" class="block">Privacy</a>
+            <a asp-controller="Home" asp-action="Contact" class="block">Contact</a>
+            <a asp-controller="User" asp-action="Login" class="block">Login</a>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        @RenderBody()
+    </main>
+
+    <!-- Footer (You can keep your existing one here) -->
+      <!-- ✅ Responsive Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6 mt-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+            <div>
+                <h3 class="text-lg font-bold mb-4">Kashmir Tours</h3>
+                <p class="text-sm leading-relaxed text-gray-300">Explore the breathtaking beauty of Kashmir and shop authentic products from the valley. Your journey begins here.</p>
+            </div>
+
+            <div>
+                <h4 class="text-base font-semibold mb-3">Quick Links</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a asp-controller="Home" asp-action="Index" class="hover:underline">Home</a></li>
+                    <li><a asp-controller="Home" asp-action="About" class="hover:underline">About Us</a></li>
+                    <li><a asp-controller="Home" asp-action="Contact" class="hover:underline">Contact</a></li>
+                    <li><a asp-controller="Home" asp-action="Privacy" class="hover:underline">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-base font-semibold mb-3">Shop Categories</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a asp-controller="Product" asp-action="Index" asp-route-Category="Handicrafts" class="hover:underline">Handicrafts</a></li>
+                    <li><a asp-controller="Product" asp-action="Index" asp-route-Category="DryFruits" class="hover:underline">Dry Fruits</a></li>
+                    <li><a asp-controller="Product" asp-action="Index" asp-route-Category="SaffronSpices" class="hover:underline">Saffron & Spices</a></li>
+                    <li><a asp-controller="Product" asp-action="Index" asp-route-Category="SouvenirsGifts" class="hover:underline">Souvenirs & Gifts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-base font-semibold mb-3">Get in Touch</h4>
+                <ul class="text-sm text-gray-300 space-y-2">
+                    <li><i class="bi bi-envelope"></i> support@kashmirtours.com</li>
+                    <li><i class="bi bi-telephone"></i> +91 6006599096</li>
+                    <li><i class="bi bi-geo-alt"></i> Srinagar, Jammu & Kashmir</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="text-center text-sm text-gray-400 mt-10 border-t border-gray-700 pt-4 px-4">
+            &copy; @DateTime.Now.Year KashmirTours. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        // Mobile toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuToggle?.addEventListener('click', () => {
+            mobileMenu?.classList.toggle('hidden');
+        });
+
+        // Dropdown
+        const shopToggle = document.getElementById("shopDropdownToggle");
+        const shopDropdown = document.getElementById("shopDropdown");
+        const wrapper = document.getElementById("shopDropdownWrapper");
+
+        shopToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            shopDropdown.classList.toggle("hidden");
+        });
+
+        window.addEventListener("click", (e) => {
+            if (!wrapper.contains(e.target)) {
+                shopDropdown.classList.add("hidden");
+            }
+        });
+
+        function closeShopDropdown() {
+            shopDropdown.classList.add("hidden");
+        }
+
+        feather.replace();
+    </script>
+</body>
+</html>

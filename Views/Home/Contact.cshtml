@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Contact";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Contact Page - Simple Contact Form -->
+<section class="bg-kashmirLight py-20">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-kashmirGreen mb-4">Contact Us</h2>
+            <p class="text-gray-600 text-lg">We'd love to hear from you. Please reach out with your queries or feedback.</p>
+        </div>
+<div class="flex flex-col md:flex-row justify-center gap-6">
+    <div class="bg-white p-6 rounded-2xl shadow-lg text-center flex-1">
+        <i class="bi bi-telephone-fill text-kashmirGreen text-3xl mb-3"></i>
+        <h4 class="text-xl font-semibold text-gray-700 mb-2">Phone</h4>
+        <p class="text-gray-600">+91 60065 99096</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-lg text-center flex-1">
+        <i class="bi bi-envelope-fill text-kashmirGreen text-3xl mb-3"></i>
+        <h4 class="text-xl font-semibold text-gray-700 mb-2">Email</h4>
+        <p class="text-gray-600">Kashmirtour123gmail.com</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-lg text-center flex-1">
+        <i class="bi bi-geo-alt-fill text-kashmirGreen text-3xl mb-3"></i>
+        <h4 class="text-xl font-semibold text-gray-700 mb-2">Address</h4>
+        <p class="text-gray-600">Brain Nishat, Main Market, Srinagar, Kashmir</p>
+    </div>
+</div>
+
+        <!-- Contact Form -->
+        <div class="bg-white p-10 rounded-2xl shadow-xl">
+            <form method="post" asp-controller="Home" asp-action="Contact" class="space-y-6">
+                <div>
+                    <label for="Name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                    <input type="text" id="Name" name="Name" placeholder="Enter your full name" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-kashmirGreen" required />
+                </div>
+                <div>
+                    <label for="Email" class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                    <input type="email" id="Email" name="Email" placeholder="you@example.com" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-kashmirGreen" required />
+                </div>
+                <div>
+                    <label for="Phone" class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                    <input type="tel" id="Phone" name="Phone" placeholder="e.g., +91 9876543210" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-kashmirGreen" required />
+                </div>
+                <div>
+                    <label for="Message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                    <textarea id="Message" name="Message" rows="4" placeholder="Write your message here..." class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-kashmirGreen" required></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="bg-kashmirGreen hover:bg-green-700 text-white px-8 py-3 rounded-xl text-lg font-semibold transition">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

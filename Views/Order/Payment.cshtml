@@ -1,0 +1,97 @@
+﻿ @model MyWebApplication.Models.ViewModels.OrderView
+
+
+@{
+    ViewData["Title"] = "Payment" ;
+}
+
+
+
+
+@if(Model.Order != null){
+    <div>
+        
+         <p id="orderId">@Model.Order.OrderId</p> 
+         <p> Order total :  <span id="amount">@Model.Order.TotalPrice</span><span>INR</span></p> 
+       <form asp-controller="Order" asp-action="YourOrders" method="get">
+    <button type="submit" class="btn btn-primary">View My Orders</button>
+</form>
+
+       
+       
+     </div>
+}
+
+
+ <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+ <script>   
+async function payNow() {
+    console.log("payment intializing.......");
+    const OrderId = document.getElementById("orderId").innerText.trim(); // guid hard code value for testing    // we need dynamic order Id 
+    const Amount = parseInt(document.getElementById("amount").innerText.trim(), 10);
+    const Currency = "INR";
+    console.log(Amount)
+
+  
+    const formBody = { Amount, Currency, OrderId };
+
+    try {
+      const res = await fetch("/PaymentApi/CreatePaymentIntent", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formBody),
+      });
+  
+      if (res.ok) {
+  
+        const data = await res.json();
+        
+           const options = {
+                  key: 'rzp_test_RgG9AwfnysizZu',
+                  amount: data.amount,
+                  currency: data.currency,
+                  name: 'Muzamil',
+                  description: 'Payment Transaction',
+                  order_id: data.OrderId,
+                  prefill: {
+                      name: "Muzamil",
+                      email: "muzmail113@gmail.com",
+                      contact:  "6006599096"
+                  },
+
+                  handler: function (response) {
+                    console.log("Payment Success:", response);
+                    const redirectOrderId = document.getElementById('orderId').innerText.trim();
+                    const redirectUrl = `http://localhost:5153/Order/PaymentSuccess?OrderId=${redirectOrderId}`;
+                    window.location.href = redirectUrl;
+                },
+
+                
+             
+                  theme: {
+                      color: '#F37765'
+                  }
+              };
+  
+        const razorPayApp = new Razorpay(options)
+  
+        razorPayApp.open()
+  
+      } else {
+        window.alert("something went Wrong");
+      }
+    } catch (error) {
+      console.log(error);
+    }  
+  }
+
+
+
+
+payNow()  
+ </script>
+
+
+ 

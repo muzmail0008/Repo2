@@ -1,0 +1,15 @@
+{
+  "name": "abc",
+  "version": "1.0.0",
+  "description": "dotnet add package Microsoft.EntityFrameworkCore --version 9.0.1",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "muzamil",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.8",
+    "tailwindcss": "^4.1.8"
+  }
+}

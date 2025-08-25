@@ -1,0 +1,45 @@
+﻿<!-- Froala Editor CSS (Add in <head> or top of the page) -->
+<link href="https://cdn.jsdelivr.net/npm/froala-editor@4.1.4/css/froala_editor.pkgd.min.css" rel="stylesheet"
+    type="text/css" />
+<!-- Froala Editor JS -->
+<script type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/froala-editor@4.1.4/js/froala_editor.pkgd.min.js"></script>
+
+<div class="max-w-4xl mx-auto px-6 py-10 bg-white rounded-2xl shadow-lg mt-10">
+    <h2 class="text-3xl font-bold text-kashmirGreen mb-8 text-center">Create Tour Package</h2>
+
+    <form method="post" enctype="multipart/form-data" asp-controller="Admin" asp-action="CreateBlogs">
+      <div class="mb-3">
+                <label for="image" class="form-label">Image</label>
+                <input type="file" class="form-control" name="image">
+            </div>
+        <div>
+            <label for="Title" class="block text-sm font-medium text-gray-700">Tour Title</label>
+            <input type="text" name="BlogTitle"  placeholder="e.g Tour For ...."
+                class="mt-1 w-full border border-gray-300 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-kashmirGreen">
+        </div>
+
+        <div class="mt-4">
+            <label for="Description" class="block text-sm font-medium text-gray-700">Tour Description</label>
+            <textarea id="froala-editor" name="BlogDescription" ></textarea>
+        </div>
+
+        <div class="flex justify-center pt-4">
+            <button type="submit"
+                class="bg-kashmirGreen text-white px-8 py-2 rounded-xl hover:bg-green-700 transition duration-300">
+                Create Blog
+            </button>
+        </div>
+    </form>
+     <div class="text-center text-red-600 mt-6 text-sm font-semibold"></div>
+            @ViewBag.ErrorMessage
+        </div>
+
+    <script> 
+  new FroalaEditor('#froala-editor', {
+    heightMin: 200,
+    heightMax: 400,
+    placeholderText: 'Write your tour description here...',
+    toolbarSticky: true
+  });
+</script>

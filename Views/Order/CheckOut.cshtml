@@ -1,0 +1,166 @@
+﻿@model MyWebApplication.Models.ViewModels.CartView
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<style>
+    .card-shadow {
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+    }
+
+    .checkout-header {
+        margin-top: 90px;
+        margin-bottom: 30px;
+    }
+
+    .form-label {
+        font-weight: 500;
+    }
+
+    .order-total {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    .checkout-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container checkout-header">
+    <h2 class="text-success">
+        <i class="bi bi-cart-check"></i> Checkout
+    </h2>
+    <p class="text-muted">Please fill in your shipping address and confirm your order.</p>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+</div>
+
+<div class="container">
+    <div class="row g-4">
+        <!-- Address Form -->
+        <div class="col-lg-7">
+            <div class="p-4 card-shadow bg-white">
+                <h4 class="mb-4">
+                    <i class="bi bi-geo-alt text-success"></i>
+                    @(Model?.Address == null ? "Create Address" : "Update Address")
+                </h4>
+                <form method="post" asp-controller="User" asp-action="CreateAddress" asp-route-CartId="@Model?.Cart?.CartId">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" name="FirstName" value="@Model?.Address?.FirstName">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" name="LastName" value="@Model?.Address?.LastName">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Street</label>
+                            <input type="text" class="form-control" name="Street" value="@Model?.Address?.Street">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" name="City" value="@Model?.Address?.City">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">District</label>
+                            <input type="text" class="form-control" name="District" value="@Model?.Address?.District">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" class="form-control" name="Pincode" value="@Model?.Address?.Pincode">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">State</label>
+                            <input type="text" class="form-control" name="State" value="@Model?.Address?.State">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Country</label>
+                            <input type="text" class="form-control" name="Country" value="@Model?.Address?.Country">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="text" class="form-control" name="Phone" value="@Model?.Address?.Phone">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Landmark</label>
+                            <input type="text" class="form-control" name="Landmark" value="@Model?.Address?.Landmark">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success mt-4 checkout-btn">
+                        @(Model?.Address == null ? "Save Address" : "Update Address")
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Summary + Total + Place Order -->
+        <div class="col-lg-5">
+            <div class="p-4 card-shadow bg-white mb-4">
+                <h4><i class="bi bi-truck text-success"></i> Shipping Address</h4>
+                @if (Model?.Address != null)
+                {
+                    <p class="mt-3 text-muted">
+                        @Model?.Address?.FirstName @Model?.Address?.LastName<br />
+                        @Model?.Address?.Street, @Model?.Address?.City, @Model?.Address?.District<br />
+                        @Model?.Address?.State - @Model?.Address?.Pincode, @Model?.Address?.Country<br />
+                        Phone: @Model?.Address?.Phone
+                    </p>
+                }
+                else
+                {
+                    <p class="text-warning">No address found. Please fill the form to add address.</p>
+                }
+            </div>
+
+            <div class="p-4 card-shadow bg-white">
+                <h4><i class="bi bi-box-seam text-success"></i> Order Summary</h4>
+                @* @foreach (var product in Model.CartProducts)
+                {
+                    <div class="row border-bottom py-2">
+                        <div class="col-6">
+                            <strong>@product?.Product?.ProductName</strong><br />
+                            <span class="text-muted">Qty: @product?.Quantity</span>
+                        </div>
+                        <div class="col-3">
+                            <img src="@product?.Product?.ProductImage" class="img-fluid rounded" />
+                        </div>
+                        <div class="col-3 text-end">
+                            ₹@product?.Product?.ProductPrice
+                        </div>
+                    </div>
+                } *@
+
+                <div class="mt-4 d-flex justify-content-between align-items-center">
+                    <span class="h5">Total:</span>
+                    <span id="Amount">@Model?.Cart?.CartTotal Rs.</span>
+                </div>
+
+                <form method="post" asp-controller="Order" asp-action="Create" asp-route-CartId="@Model?.Cart?.CartId">
+                    <button type="submit" class="btn btn-outline-success mt-4 checkout-btn">
+                        <i class="bi bi-bag-check"></i> Place Order
+                    </button>
+                </form>
+             
+            </div>
+        </div>
+    </div>
+</div>

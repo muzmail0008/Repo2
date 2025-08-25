@@ -1,0 +1,71 @@
+﻿@model MyWebApplication.Models.ViewModels.CartView
+@{
+    ViewData["Title"] = "Your Cart";
+}
+
+<section class="bg-gray-50 min-h-screen py-12 px-4 sm:px-10">
+    <div class="max-w-6xl mx-auto bg-white shadow-xl rounded-xl p-8">
+        
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-emerald-700">🛒 Your Shopping Cart</h1>
+            <p class="text-gray-500 mt-2">You have @Model?.Cart?.CartProducts?.Count() item(s) in your cart</p>
+        </div>
+
+        <!-- Table Headers -->
+        <div class="hidden md:grid grid-cols-12 font-semibold text-gray-600 border-b pb-3 mb-4">
+            <div class="col-span-3">Product</div>
+            <div class="col-span-2">Image</div>
+            <div class="col-span-2">Qty x Price</div>
+            <div class="col-span-2">Total</div>
+            <div class="col-span-3 text-right">Remove</div>
+        </div>
+
+        <!-- Cart Items -->
+        @foreach (var product in Model.CartProducts)
+        {
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center border-t py-4">
+                <div class="col-span-3 text-gray-800 font-medium">@product?.Product?.ProductName</div>
+                <div class="col-span-2">
+                    <img src="@product?.Product?.ProductImage" alt="Image" class="w-24 h-24 object-cover rounded-lg border" />
+                </div>
+                <div class="col-span-2 text-gray-700">
+                    @product?.Quantity x ₹@product?.Product?.ProductPrice
+                </div>
+                <div class="col-span-2 font-semibold text-emerald-700">
+                    ₹@(product?.Quantity * product?.Product?.ProductPrice)
+                </div>
+                <div class="col-span-3 text-right">
+                    <a asp-controller="Product" asp-action="removeFromCart" asp-route-ProductId="@product?.ProductId"
+                       class="inline-block text-red-600 hover:text-red-800 font-semibold px-4 py-2 bg-red-100 hover:bg-red-200 rounded-md transition">
+                        ❌ Remove
+                    </a>
+                </div>
+            </div>
+        }
+
+        <!-- Totals -->
+        <div class="mt-10 space-y-4 text-right text-gray-700">
+            <div class="flex justify-end gap-10 text-lg">
+                <span class="font-medium">Total:</span>
+                <span class="font-bold text-emerald-700">₹@Model?.Cart?.CartTotal</span>
+            </div>
+            <div class="flex justify-end gap-10 text-lg">
+                <span class="font-medium">Discount:</span>
+                <span class="text-gray-500">₹00.00</span>
+            </div>
+            <div class="flex justify-end gap-10 text-xl">
+                <span class="font-semibold">Amount Payable:</span>
+                <span class="font-bold text-green-800">₹@Model?.Cart?.CartTotal</span>
+            </div>
+        </div>
+
+        <!-- Checkout Button -->
+        <div class="mt-8 flex justify-end">
+            <a asp-controller="Order" asp-action="Checkout" asp-route-CartId="@Model?.Cart?.CartId"
+               class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition">
+                Proceed to Checkout →
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="min-h-[80vh] flex justify-center items-center bg-gray-50 px-4">
+    <div class="bg-white shadow-xl rounded-3xl flex overflow-hidden w-full max-w-5xl">
+
+        <!-- Left Image / Welcome Panel -->
+        <div class="hidden md:flex flex-col justify-center items-center bg-kashmirGreen text-white p-10 w-1/2">
+            <h2 class="text-3xl font-bold mb-4">Create Account</h2>
+            <p class="text-sm text-center">Join KashmirTours today and start your journey with us.</p>
+            <img src="https://img.freepik.com/free-vector/sign-up-concept-illustration_114360-7965.jpg" alt="Register" class="w-64 mt-6 rounded-xl shadow-lg" />
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="w-full md:w-1/2 p-10">
+            <h2 class="text-2xl font-bold text-kashmirGreen mb-6 text-center">Register</h2>
+
+            <form method="post" class="space-y-5">
+                <!-- Username -->
+                <div>
+                    <label for="Username" class="block text-sm font-medium text-gray-700">Username</label>
+                    <input type="text" name="Username" id="Username"
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-kashmirGreen outline-none" required />
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="Email" class="block text-sm font-medium text-gray-700">Email address</label>
+                    <input type="email" name="Email" id="Email"
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-kashmirGreen outline-none" required />
+                    <p class="text-xs text-gray-500 mt-1">We'll never share your email with anyone else.</p>
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="Password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" name="Password" id="Password"
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-kashmirGreen outline-none" required />
+                </div>
+
+                <!-- Checkbox -->
+                <div class="flex items-center gap-2 text-sm">
+                    <input type="checkbox" id="terms" required class="h-4 w-4 text-kashmirGreen border-gray-300 rounded" />
+                    <label for="terms" class="text-gray-700">I agree to the terms & conditions</label>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit"
+                    class="w-full bg-kashmirGreen hover:bg-green-700 text-white py-2 rounded-lg font-semibold transition">
+                    Submit
+                </button>
+            </form>
+
+            <!-- Login Redirect -->
+            <p class="text-sm text-center mt-5">
+                Already have an account?
+                <a asp-controller="User" asp-action="Login" class="text-kashmirGreen hover:underline font-medium">Login here</a>
+            </p>
+
+            <!-- Messages -->
+            @if (!string.IsNullOrEmpty(ViewBag.errorMessage as string))
+            {
+                <p class="text-red-600 text-sm text-center mt-4">@ViewBag.errorMessage</p>
+            }
+
+            @if (!string.IsNullOrEmpty(ViewBag.successMessage as string))
+            {
+                <p class="text-green-600 text-sm text-center mt-4">@ViewBag.successMessage</p>
+            }
+        </div>
+    </div>
+</div>

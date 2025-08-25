@@ -1,0 +1,94 @@
+﻿@model MyWebApplication.Models.ViewModels.ProductView
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<section class="bg-gradient-to-r from-white to-green-50 py-12 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+
+        <!-- Product Image Full Fit -->
+        <div
+            class="rounded-xl overflow-hidden shadow-lg border border-gray-200 h-full flex items-center justify-center bg-white">
+            <img src="@Model?.Product?.ProductImage" alt="@Model?.Product?.ProductName"
+                class="max-h-[500px] w-auto object-contain transition-transform duration-300" />
+        </div>
+
+
+        <!-- Product Details -->
+        <div class="space-y-6">
+            <h1 class="text-4xl font-bold text-emerald-800">@Model?.Product?.ProductName</h1>
+
+            <p class="text-gray-700 leading-relaxed text-lg">
+                @Model?.Product?.ProductDescription
+            </p>
+
+            <div class="text-2xl font-semibold text-green-700">
+                ₹@Model?.Product?.ProductPrice
+            </div>
+
+            @if (@Model?.Product?.ProductStock < 5)
+            {
+                <div class="text-red-600 font-semibold text-sm">
+                    Hurry! Only @Model?.Product?.ProductStock left in stock.
+                </div>
+            }
+            else
+            {
+                <div class="text-green-600 font-medium text-sm">
+                    @Model?.Product?.ProductStock available
+                </div>
+            }
+
+            <!-- Form -->
+            <form method="post" asp-controller="Product" asp-action="AddToCart"
+                asp-route-ProductId="@Model?.Product?.ProductId" class="space-y-6">
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Quantity -->
+                    <div class="flex flex-col">
+                        <label class="text-gray-700 font-medium mb-1">Quantity</label>
+                        <input name="Quantity" type="number" value="1" min="1" max="5"
+                            class="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                    </div>
+
+                    <!-- Size -->
+                    <div class="flex flex-col">
+                        <label class="text-gray-700 font-medium mb-1">Size</label>
+                        <select name="Size" class="border rounded-lg px-3 py-2">
+                            @foreach (var size in (@Model?.Product?.Size ?? "").Split(',',
+                                                        StringSplitOptions.RemoveEmptyEntries))
+                            {
+                                <option value="@size.Trim()">@size.Trim()</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Color -->
+                    <div class="flex flex-col">
+                        <label class="text-gray-700 font-medium mb-1">Color</label>
+                        <select name="Color" class="border rounded-lg px-3 py-2">
+                            @foreach (var color in (@Model?.Product?.Color ?? "").Split(',',
+                                                        StringSplitOptions.RemoveEmptyEntries))
+                            {
+                                <option value="@color.Trim()">@color.Trim()</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex gap-4 pt-4">
+                    <a asp-controller="Product" asp-action="Index" asp-route-Category="@ViewBag.Category"
+                        class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2 rounded-lg shadow">
+                        ← Back to Products
+                    </a>
+
+                    <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-lg shadow">
+                        🛒 Add to Cart
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

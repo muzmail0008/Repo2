@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="min-h-[80vh] flex justify-center items-center bg-gray-50 px-4">
+    <div class="bg-white shadow-xl rounded-3xl flex overflow-hidden w-full max-w-5xl">
+
+        <!-- Left Image / Info Panel -->
+        <div class="hidden md:flex flex-col justify-center items-center bg-kashmirGreen text-white p-10 w-1/2">
+            <h2 class="text-3xl font-bold mb-4">Welcome Back!</h2>
+            <p class="text-sm text-center">Enter your credentials to access your account and start exploring Kashmir Tours & Shop.</p>
+            <img src="https://img.freepik.com/free-vector/login-concept-illustration_114360-739.jpg" alt="Login" class="w-64 mt-6 rounded-xl shadow-lg" />
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="w-full md:w-1/2 p-10">
+            <h2 class="text-2xl font-bold text-kashmirGreen mb-6 text-center">Login to Your Account</h2>
+
+            <form method="post" class="space-y-5">
+                <!-- Email -->
+                <div>
+                    <label for="Email" class="block text-sm font-medium text-gray-700">Email address</label>
+                    <input type="email" name="Email" id="Email"
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-kashmirGreen outline-none" required />
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="Password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" name="Password" id="Password"
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-kashmirGreen outline-none" required />
+                </div>
+
+                <!-- Remember & Forgot -->
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="h-4 w-4 text-kashmirGreen border-gray-300 rounded" />
+                        Remember me
+                    </label>
+                    <a href="#" class="text-kashmirGreen hover:underline">Forgot Password?</a>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit"
+                    class="w-full bg-kashmirGreen hover:bg-green-700 text-white py-2 rounded-lg font-semibold transition">
+                    Login
+                </button>
+            </form>
+
+            <!-- Register link -->
+            <p class="text-sm text-center mt-5">
+                Don’t have an account?
+                <a asp-controller="User" asp-action="Register" class="text-kashmirGreen hover:underline font-medium">Register</a>
+            </p>
+
+            <!-- Error Message -->
+            @if (!string.IsNullOrEmpty(ViewBag.errorMessage as string))
+            {
+                <p class="text-red-600 text-sm text-center mt-4">@ViewBag.errorMessage</p>
+            }
+        </div>
+    </div>
+</div>
